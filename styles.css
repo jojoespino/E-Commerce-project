@@ -9,14 +9,14 @@
   --shadow: 0 14px 35px rgba(0,0,0,0.08);
 }
 
+html { scroll-behavior: smooth; }
+
 *{
   padding: 0;
   margin: 0;
   box-sizing: border-box;
   font-family: 'Roboto', sans-serif;
 }
-
-html{ scroll-behavior: smooth; }
 
 body{
   max-width: 100vw;
@@ -34,6 +34,9 @@ p{
   line-height: 1.6;
   color: var(--muted);
 }
+
+a { text-decoration: none; }
+a:hover{ text-decoration: underline; }
 
 .purple{ color: var(--purple); }
 
@@ -63,7 +66,6 @@ li{ list-style-type: none; }
 
 .nav__link{
   margin-left: 16px;
-  text-decoration: none;
   font-size: 18px;
   color: var(--purple);
   font-weight: 700;
@@ -72,12 +74,73 @@ li{ list-style-type: none; }
 
 .nav__link:hover{ text-decoration: underline; }
 
-.nav__link--primary{
-  border: 2px solid var(--purple);
-  border-radius: 8px;
+.nav__link--primary:hover{ text-decoration: none; }
+
+/* burger button */
+.btn__menu{
+  background-color: transparent;
+  font-size: 40px;
+  text-align: center;
+  border: none;
+  color: var(--purple);
+  display: none; /* only show on mobile */
+  cursor: pointer;
 }
 
-.nav__link--primary:hover{ text-decoration: none; }
+/* =====================
+   MOBILE MENU BACKDROP
+===================== */
+.menu__backdrop{
+  position: fixed;
+  background-color: #242424;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  z-index: 100;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  /* default hidden */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+/* when body has menu--open */
+.menu--open .menu__backdrop{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.btn__menu--close{
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: #fff;
+  font-size: 40px;
+}
+
+.menu__backdrop ul{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu__list{
+  padding: 18px 0;
+}
+
+.menu__link{
+  font-size: 40px;
+  color: #fff;
+}
 
 /* =====================
    LANDING / HERO
@@ -153,9 +216,7 @@ h2{
 /* =====================
    LAYOUT HELPERS
 ===================== */
-.container{
-  padding: 88px 0;
-}
+.container{ padding: 88px 0; }
 
 .row{
   width: 100%;
@@ -171,14 +232,13 @@ h2{
 }
 
 /* =====================
-   HIGHLIGHTS (E-COMMERCE STYLE)
+   HIGHLIGHTS
 ===================== */
 #highlights{
   position: relative;
   background: #fff;
 }
 
-/* wave top */
 #highlights::before{
   background: url(assets/wave.svg);
   content: "";
@@ -193,7 +253,6 @@ h2{
   z-index: 1;
 }
 
-/* wave bottom */
 #highlights::after{
   background: url(assets/wave.svg);
   content: "";
@@ -222,7 +281,6 @@ h2{
 .highlight{
   flex: 1;
   min-width: 240px;
-
   padding: 28px 22px;
   border: 1px solid var(--border);
   border-radius: 18px;
@@ -246,7 +304,6 @@ h2{
   width: 56px;
   height: 56px;
   border-radius: 14px;
-
   display: flex;
   align-items: center;
   justify-content: center;
@@ -272,11 +329,123 @@ h2{
 }
 
 /* =====================
-   FEATURES (your section)
+   FEATURES
 ===================== */
 #features{
   background-color: var(--purple-10);
   padding: 88px 0;
+}
+
+#features .row{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =====================
+   BOOKS GRID
+===================== */
+.books{
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.book{
+  width: 25%;
+  padding: 24px;
+}
+
+/* IMPORTANT FIX:
+   Your HTML uses class="book_img"
+   So we style BOTH .book__img and .book_img
+*/
+.book__img,
+.book_img{
+  max-width: 300px;
+  transition: transform 300ms ease;
+  cursor: not-allowed;
+}
+
+.book__img--wrapper{
+  margin-bottom: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.book:hover .book__img,
+.book:hover .book_img{
+  transform: scale(1.03);
+}
+
+.book__title{
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.book__title:hover{
+  text-decoration: underline;
+  cursor: not-allowed;
+}
+
+.book_ratings{
+  margin-bottom: 8px;
+  color: #f5a623;
+}
+
+.book__price--normal{
+  text-decoration: line-through;
+  padding-right: 6px;
+  color: #bfbfbf;
+}
+
+/* =====================
+   EXPLORE
+===================== */
+#explore{
+  background: rgba(115, 66, 214, 0.08);
+  padding: 88px 0;
+}
+
+#explore .row{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.no-cursor{ cursor: not-allowed; }
+
+/* =====================
+   FOOTER
+===================== */
+footer{
+  background-color: #242424;
+}
+
+.footer__logo{
+  display: flex;
+}
+
+.footer__logo--img{
+  width: 160px;
+  filter: grayscale(1) invert(1);
+}
+
+.footer__link,
+.footer__copyright{
+  color: #fff;
+}
+
+.row--center{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
 }
 
 /* =====================
@@ -302,58 +471,20 @@ h2{
   h1{ font-size: 40px; }
   h2{ text-align: center; }
 
-  .header__img--wrapper{
-    max-width: 520px;
-  }
-
-  .section__title{
-    font-size: 30px;
-  }
+  .section__title{ font-size: 30px; }
 
   .highlight{
     align-items: center;
     text-align: center;
   }
+
+  .book{ width: 50%; } /* 2 columns */
 }
 
-.books {
-  display: flex;
-}
+@media (max-width: 550px){
+  /* show burger, hide desktop links */
+  .btn__menu{ display: block; }
+  .nav__links{ display: none; }
 
-.book {
-  width: 25%;
-  padding: 24px;
-}
-
-.book__img {
-  max-width: 300px;
-  transition: all 300ms ease;
-  cursor: not-allowed;
-}
-
-.book__img--wrapper {
-  margin-bottom: 8px;
-  border-radius: 4px;
-  overflow: hidden;
-  display: flex;
-}
-
-.book:hover .book__img {
-  transform: scale(1.03);
-}
-
-.book__title {
-  font-size: 20px;
-  margin-bottom: 8px
-}
-
-.book__title:hover {
-  text-decoration: underline;
-  cursor: not-allowed;
-}
-
-.book__ratings {
-  color: #f5a623;
-  margin-top: 6px;
-  margin-bottom: 8px;
+  .book{ width: 100%; } /* 1 column */
 }
